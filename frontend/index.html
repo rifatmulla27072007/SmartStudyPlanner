@@ -1,0 +1,561 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow | Smart Study Planner</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>StudyFlow</h2>
+                <span>SMART LEARNING SPACE</span>
+            </div>
+        </div>
+
+        <div class="profile-mini">
+            <div class="avatar">S</div>
+            <div>
+                <strong>Student Workspace</strong>
+                <small>Let's achieve your goals</small>
+            </div>
+        </div>
+
+        <p class="nav-heading">WORKSPACE</p>
+
+        <nav class="navigation">
+            <a href="#dashboard" class="nav-link active" data-page="dashboard">▦ Dashboard</a>
+            <a href="#subjects" class="nav-link" data-page="subjects">▤ My Subjects</a>
+            <a href="#tasks" class="nav-link" data-page="tasks">✓ Task Manager</a>
+            <a href="#planner" class="nav-link" data-page="planner">◷ Study Planner</a>
+            <a href="#timetable" class="nav-link" data-page="timetable">▦ Timetable</a>
+
+            <p class="nav-heading">INTELLIGENCE</p>
+            <a href="#algorithms" class="nav-link" data-page="algorithms">⌘ Algorithm Centre</a>
+            <a href="#analysis" class="nav-link" data-page="analysis">◫ Performance Analysis</a>
+            <a href="#progress" class="nav-link" data-page="progress">↗ Progress Tracker</a>
+
+            <p class="nav-heading">PERSONAL</p>
+            <a href="#profile" class="nav-link" data-page="profile">◎ My Profile</a>
+            <a href="#about" class="nav-link" data-page="about">ⓘ About Project</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="quote-box">
+                <span>✦ DAILY REMINDER</span>
+                <p>"Small progress every day leads to big results."</p>
+            </div>
+            <div class="version">STUDYFLOW v1.0</div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">Workspace / <b id="currentPage">Dashboard</b></span>
+                <h1 id="pageHeading">Good day, Student! ✨</h1>
+            </div>
+
+            <div class="topbar-actions">
+                <button class="icon-button" id="themeToggle" title="Toggle theme">☾</button>
+                <button class="profile-button" data-page="profile">
+                    <span class="avatar small">S</span>
+                    Student
+                </button>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboard">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="eyebrow">YOUR PERSONAL LEARNING SPACE</span>
+                    <h2>Plan smarter.<br>Study better. Grow faster.</h2>
+                    <p>Organize your subjects, manage your time and stay ahead of deadlines.</p>
+                    <button class="primary-button" data-page="planner">Create Study Plan →</button>
+                </div>
+                <div class="banner-art">✦</div>
+            </div>
+
+            <div class="section-title">
+                <div>
+                    <h2>Your Overview</h2>
+                    <p>A quick look at your academic progress.</p>
+                </div>
+                <span class="date-label" id="todayDate"></span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-icon purple">▤</span>
+                    <p>Total Subjects</p>
+                    <h2 id="totalSubjects">0</h2>
+                    <small>Your learning subjects</small>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon blue">✓</span>
+                    <p>Total Tasks</p>
+                    <h2 id="totalTasks">0</h2>
+                    <small>Academic activities</small>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon green">◷</span>
+                    <p>Study Hours</p>
+                    <h2 id="studyHours">0h</h2>
+                    <small>Planned study time</small>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon orange">↗</span>
+                    <p>Completion</p>
+                    <h2 id="completionRate">0%</h2>
+                    <small>Tasks completed</small>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Weekly Study Activity</h3>
+                            <p>Your study hours throughout the week</p>
+                        </div>
+                    </div>
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Task Overview</h3>
+                            <p>Completed and remaining tasks</p>
+                        </div>
+                    </div>
+                    <canvas id="taskChart"></canvas>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="card-heading">
+                    <div>
+                        <h3>Upcoming Tasks</h3>
+                        <p>Keep track of your deadlines</p>
+                    </div>
+                    <button class="text-button" data-page="tasks">View All →</button>
+                </div>
+                <div id="dashboardTasks" class="empty-state">
+                    No tasks added yet. Start by adding your first task!
+                </div>
+            </div>
+        </section>
+
+        <!-- SUBJECTS -->
+        <section class="page" id="subjects">
+            <div class="section-title">
+                <div>
+                    <h2>My Subjects 📚</h2>
+                    <p>Manage all your academic subjects in one place.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Add New Subject</h3>
+                <form id="subjectForm" class="form-grid">
+                    <input type="text" id="subjectName" placeholder="Subject name" required>
+                    <input type="text" id="subjectCode" placeholder="Subject code">
+                    <input type="number" id="subjectHours" placeholder="Weekly hours" min="1" max="40" required>
+                    <button class="primary-button" type="submit">+ Add Subject</button>
+                </form>
+            </div>
+
+            <div id="subjectList" class="subject-grid"></div>
+        </section>
+
+        <!-- TASK MANAGER -->
+        <section class="page" id="tasks">
+            <div class="section-title">
+                <div>
+                    <h2>Task Manager ✓</h2>
+                    <p>Organize assignments, deadlines and priorities.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Create New Task</h3>
+                <form id="taskForm" class="form-grid">
+                    <input type="text" id="taskName" placeholder="Task title" required>
+
+                    <select id="taskSubject" required>
+                        <option value="">Select subject</option>
+                    </select>
+
+                    <input type="date" id="taskDeadline" required>
+
+                    <select id="taskPriority">
+                        <option value="High">High Priority</option>
+                        <option value="Medium" selected>Medium Priority</option>
+                        <option value="Low">Low Priority</option>
+                    </select>
+
+                    <input type="number" id="taskHours" placeholder="Estimated hours" min="1" required>
+                    <button class="primary-button" type="submit">+ Add Task</button>
+                </form>
+            </div>
+
+            <div class="content-card">
+                <div class="card-heading">
+                    <h3>All Tasks</h3>
+                    <select id="taskFilter">
+                        <option value="all">All Tasks</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+                <div id="taskList"></div>
+            </div>
+        </section>
+
+        <!-- STUDY PLANNER -->
+        <section class="page" id="planner">
+            <div class="section-title">
+                <div>
+                    <h2>Smart Study Planner ✨</h2>
+                    <p>Set your available time and let the system plan your study.</p>
+                </div>
+            </div>
+
+            <div class="content-card planner-form">
+                <h3>Planning Preferences</h3>
+
+                <form id="plannerForm">
+                    <label>Available study hours per day</label>
+                    <input type="number" id="availableHours" min="1" max="16" value="4" required>
+
+                    <label>Preferred study start time</label>
+                    <input type="time" id="startTime" value="09:00" required>
+
+                    <label>Break duration (minutes)</label>
+                    <input type="number" id="breakDuration" min="5" max="60" value="15" required>
+
+                    <label>Study days</label>
+                    <div class="days-selector">
+                        <label><input type="checkbox" value="Monday" checked> Mon</label>
+                        <label><input type="checkbox" value="Tuesday" checked> Tue</label>
+                        <label><input type="checkbox" value="Wednesday" checked> Wed</label>
+                        <label><input type="checkbox" value="Thursday" checked> Thu</label>
+                        <label><input type="checkbox" value="Friday" checked> Fri</label>
+                        <label><input type="checkbox" value="Saturday" checked> Sat</label>
+                        <label><input type="checkbox" value="Sunday"> Sun</label>
+                    </div>
+
+                    <button type="submit" class="primary-button">Generate Smart Timetable →</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- TIMETABLE -->
+        <section class="page" id="timetable">
+            <div class="section-title">
+                <div>
+                    <h2>Weekly Timetable 🗓️</h2>
+                    <p>Your personalized study schedule.</p>
+                </div>
+                <button class="secondary-button" id="downloadTimetable">↓ Download</button>
+            </div>
+
+            <div class="content-card">
+                <div id="timetableResult" class="empty-state">
+                    Your timetable will appear here after generation.
+                </div>
+            </div>
+        </section>
+
+        <!-- ALGORITHM CENTRE -->
+        <section class="page" id="algorithms">
+            <div class="section-title">
+                <div>
+                    <h2>Algorithm Centre ⚙️</h2>
+                    <p>Explore the DAA techniques powering this project.</p>
+                </div>
+            </div>
+
+            <div class="algorithm-grid">
+                <div class="algorithm-card">
+                    <span>01 · DIVIDE AND CONQUER</span>
+                    <h3>Merge Sort</h3>
+                    <p>Organizes study tasks by dividing and merging sorted lists.</p>
+                    <button class="secondary-button" data-algorithm="merge">Explore Algorithm →</button>
+                </div>
+
+                <div class="algorithm-card">
+                    <span>02 · GREEDY</span>
+                    <h3>Greedy Method</h3>
+                    <p>Selects shorter-duration tasks within the available study time.</p>
+                    <button class="secondary-button" data-algorithm="greedy">Explore Algorithm →</button>
+                </div>
+
+                <div class="algorithm-card">
+                    <span>03 · DYNAMIC PROGRAMMING</span>
+                    <h3>Study Optimization</h3>
+                    <p>Allocates limited study time to maximize selected task value.</p>
+                    <button class="secondary-button" data-algorithm="dp">Explore Algorithm →</button>
+                </div>
+
+                <div class="algorithm-card">
+                    <span>04 · BACKTRACKING</span>
+                    <h3>Timetable Generation</h3>
+                    <p>Generates feasible combinations of study tasks within a time limit.</p>
+                    <button class="secondary-button" data-algorithm="backtracking">Explore Algorithm →</button>
+                </div>
+            </div>
+
+            <div class="content-card algorithm-output">
+                <h3>Algorithm Execution</h3>
+                <p id="algorithmDescription">Select an algorithm above to explore its execution.</p>
+                <div id="algorithmResult" class="empty-state">Waiting for algorithm selection...</div>
+            </div>
+        </section>
+
+        <!-- PERFORMANCE ANALYSIS -->
+        <section class="page" id="analysis">
+            <div class="section-title">
+                <div>
+                    <h2>Performance Analysis 📊</h2>
+                    <p>Study the efficiency of the implemented algorithms.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Algorithm Complexity Comparison</h3>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Algorithm</th>
+                                <th>Technique</th>
+                                <th>Time Complexity</th>
+                                <th>Space Complexity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Merge Sort</td>
+                                <td>Divide and Conquer</td>
+                                <td>O(n log n)</td>
+                                <td>O(n)</td>
+                            </tr>
+                            <tr>
+                                <td>Greedy</td>
+                                <td>Greedy</td>
+                                <td>O(n log n)</td>
+                                <td>O(n)</td>
+                            </tr>
+                            <tr>
+                                <td>Dynamic Programming</td>
+                                <td>0/1 Knapsack</td>
+                                <td>O(n × W)</td>
+                                <td>O(n × W)</td>
+                            </tr>
+                            <tr>
+                                <td>Backtracking</td>
+                                <td>Backtracking</td>
+                                <td>O(2ⁿ)</td>
+                                <td>O(n) auxiliary</td>
+                            </tr>
+                            <tr>
+                                <td>Heap / Priority Queue</td>
+                                <td>Max Heap</td>
+                                <td>O(n log n)</td>
+                                <td>O(n)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Performance Visualization</h3>
+                <canvas id="performanceChart"></canvas>
+            </div>
+        </section>
+
+        <!-- PROGRESS TRACKER -->
+        <section class="page" id="progress">
+            <div class="section-title">
+                <div>
+                    <h2>Progress Tracker 📈</h2>
+                    <p>See how consistently you're moving towards your goals.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <p>Completed Tasks</p>
+                    <h2 id="progressCompleted">0</h2>
+                </div>
+                <div class="stat-card">
+                    <p>Pending Tasks</p>
+                    <h2 id="progressPending">0</h2>
+                </div>
+                <div class="stat-card">
+                    <p>Completion Rate</p>
+                    <h2 id="progressPercentage">0%</h2>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Overall Completion</h3>
+                <div class="progress-track">
+                    <div id="progressBar" class="progress-fill"></div>
+                </div>
+                <p id="progressMessage">Add and complete tasks to track your progress.</p>
+            </div>
+        </section>
+
+        <!-- PROFILE -->
+        <section class="page" id="profile">
+            <div class="section-title">
+                <div>
+                    <h2>My Profile 👤</h2>
+                    <p>Manage your student information.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <form id="profileForm" class="profile-form">
+                    <label>Student Name</label>
+                    <input type="text" id="studentName" value="Student" required>
+
+                    <label>College / Institution</label>
+                    <input type="text" id="collegeName" placeholder="Enter college name">
+
+                    <label>Branch</label>
+                    <input type="text" id="studentBranch" placeholder="Computer Science and Engineering">
+
+                    <label>Semester</label>
+                    <input type="text" id="studentSemester" placeholder="Enter semester">
+
+                    <button type="submit" class="primary-button">Save Profile</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ABOUT PROJECT -->
+        <section class="page" id="about">
+            <div class="section-title">
+                <div>
+                    <h2>About StudyFlow 💡</h2>
+                    <p>Project overview, objectives and implementation details.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <span class="eyebrow">DESIGN AND ANALYSIS OF ALGORITHMS</span>
+
+                <h2>Smart Study Planner & Timetable Optimization System</h2>
+
+                <p>
+                    StudyFlow is a web-based academic planning system designed
+                    to help students organize subjects, manage assignments,
+                    track deadlines and generate study timetables. It uses
+                    different Design and Analysis of Algorithms techniques
+                    to organize and optimize study activities within limited
+                    available time.
+                </p>
+
+                <h3>Project Objectives</h3>
+                <ul>
+                    <li>Organize subjects and academic tasks in one place.</li>
+                    <li>Manage assignments and track their deadlines.</li>
+                    <li>Select study tasks within available study hours.</li>
+                    <li>Generate a personalized study timetable.</li>
+                    <li>Apply algorithmic techniques to solve planning problems.</li>
+                    <li>Analyze time and space complexity of algorithms.</li>
+                </ul>
+
+                <h3>Algorithms Used</h3>
+                <ul>
+                    <li><b>Merge Sort:</b> Uses Divide and Conquer to sort study task durations.</li>
+                    <li><b>Greedy Algorithm:</b> Selects shorter-duration tasks within the available time limit.</li>
+                    <li><b>Dynamic Programming:</b> Uses the 0/1 Knapsack approach to maximize task value within a time capacity.</li>
+                    <li><b>Backtracking:</b> Generates feasible combinations of study tasks within a given time limit.</li>
+                    <li><b>Heap / Priority Queue:</b> Arranges elements according to priority using a Max Heap.</li>
+                </ul>
+
+                <h3>Data Structures Used</h3>
+                <ul>
+                    <li><b>Vectors:</b> Store task durations, values and other input data.</li>
+                    <li><b>Dynamic Programming Table:</b> Stores intermediate results for optimization.</li>
+                    <li><b>Recursion Stack:</b> Supports recursive algorithm execution.</li>
+                    <li><b>Max Heap:</b> Maintains elements in priority order.</li>
+                </ul>
+
+                <h3>System Workflow</h3>
+                <ol>
+                    <li>Add and manage academic subjects.</li>
+                    <li>Create tasks with deadlines, priorities and estimated hours.</li>
+                    <li>Set available study hours and planning preferences.</li>
+                    <li>Generate a study timetable.</li>
+                    <li>View task progress and algorithm performance.</li>
+                </ol>
+
+                <h3>Development Technologies</h3>
+                <ul>
+                    <li><b>HTML:</b> Structure of the web application.</li>
+                    <li><b>CSS:</b> Styling and responsive user interface.</li>
+                    <li><b>JavaScript:</b> Frontend functionality and user interactions.</li>
+                    <li><b>C++:</b> Backend algorithm implementation.</li>
+                    <li><b>HTTP API:</b> Communication between frontend and C++ backend.</li>
+                </ul>
+
+                <h3>Real-World Applications</h3>
+                <ul>
+                    <li>Student study planning and time management.</li>
+                    <li>Assignment and deadline organization.</li>
+                    <li>Efficient allocation of limited study hours.</li>
+                    <li>Academic progress monitoring.</li>
+                </ul>
+
+                <h3>Team Members</h3>
+                <ul>
+                    <li>Rifat Mulla</li>
+                    <li>Sanjana Gajakosh</li>
+                    <li>Anusti Kotagi</li>
+                </ul>
+
+                <h3>Project Domain</h3>
+                <p>Design and Analysis of Algorithms (DAA)</p>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>StudyFlow · Smart Study Planner & Timetable Optimization System</p>
+            <span>Designed for smarter learning ✦</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
